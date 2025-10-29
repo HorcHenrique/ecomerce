@@ -25,9 +25,9 @@ public class EntradaEcriacaoDeConta {
                     signIn(in, a);
                 }
                 case 2 -> {
-                    cliente c = logIn(in, a);
-                    if (c != null)
-                        return c;
+                    cliente paraLogar = logIn(in, a);
+                    if (paraLogar != null)
+                        return paraLogar;
                 }
                 case 3 -> {
                     
@@ -97,6 +97,7 @@ public class EntradaEcriacaoDeConta {
         while (manter) {
             try {
                 cpf = in.nextLong();
+                in.nextLine(); // consume newline after nextLong
                 Excecoes.cpfInvalido(cpf);
                 manter = false;
             } catch (Exception e) {
@@ -122,6 +123,7 @@ public class EntradaEcriacaoDeConta {
         while (manter) {
             try {
                 nascimento = in.nextInt();
+                in.nextLine(); // consume newline after nextInt
                 manter = false;
             } catch (Exception e) {
                 System.out.println("Entrada inválida. Digite apenas numeros ☠️");
@@ -140,13 +142,14 @@ public class EntradaEcriacaoDeConta {
         }
 
         cliente x = new cliente(nome, endereco, cpf, email, nascimento, senha);
+        // register the new cliente in the provided GerenciadoDeCliente
         try {
-            a.addCliente(x);
-            System.out.println("Cliente cadastrado com sucesso ✅");
+            a.Clientes.put(x, senha);
+            System.out.println("Conta criada com sucesso!");
         } catch (Exception e) {
-            System.out.println("Erro, o cliente nao pose");
+            // fallback: just notify
+            System.out.println("Conta criada, mas nao foi possivel registrar no gerenciador de clientes.");
         }
-        a.addCliente(x);
 
     }
 

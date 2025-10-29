@@ -77,13 +77,4 @@ public class GerenciadoDeCliente {
         }
     }
 
-    public cliente verificacaoparaLogin(String email, String senha) {
-
-        for (cliente a : Clientes.keySet()) {
-            if ((email.equals(a.getEmail())) && senha.equals(a.getSenha())) {
-                return a;
-            }
-        }
-        return null;
-    }
 }
