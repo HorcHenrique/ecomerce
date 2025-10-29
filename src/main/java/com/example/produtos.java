@@ -20,6 +20,16 @@ public abstract class produtos {
         this.dataCriacao = LocalDate.now();
         this.Status = true;
     }
+    public produtos(int id, String nome, String descricao, 
+    double precoBase, double precoAtual, LocalDate dataCriacao, boolean Status){
+        this.id = id;
+        this.nome = nome;
+        this.descricao = descricao;
+        this.precoBase = precoBase;
+        this.precoAtual = precoAtual;
+        this.dataCriacao = dataCriacao;
+        this.Status = Status;
+    }
 
     public void desconto25(){ precoAtual = precoAtual * 0.75; }
     public void desconto50(){ precoAtual = precoAtual * 0.50; }

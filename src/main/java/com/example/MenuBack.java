@@ -1,19 +1,23 @@
 package com.example;
-
 import java.util.Scanner;
 
 public class MenuBack {
     Scanner in = new Scanner(System.in);
     GerenciadoDeCliente principalGC = new GerenciadoDeCliente();
     estoque principalE = new estoque();
-    EntradaEcriacaoDeConta princpalEC = new EntradaEcriacaoDeConta();
+    EntradaEcriacaoDeConta principalEC = new EntradaEcriacaoDeConta();
     servicoDeVendas principalV = new servicoDeVendas();
-    cliente user = princpalEC.menuLogin(in, principalGC);
+    cliente user = principalEC.menuLogin(in, principalGC); //aq o user ja faz o login
+
+    public MenuBack() {
+        principalE.inportEstoque();    //inporta o estoque da classe de filewriter
+    }
 
     public void interfLogar() {
         menu(user);
 
     }
+
 
     public void menu(cliente user) {
         System.out.println("Bem vindo a loja");
@@ -31,24 +35,30 @@ public class MenuBack {
                 System.out.println("1: Adcionar Produtos");
                 System.out.println("2: Remover Produtos");
                 System.out.println("3: Alterar Valor de Produto");
-                System.out.println("4: Consultar Produtos do estoque");
+                System.out.println("4: Consultar Produtos do estoque");//adicionar metodo q transforma em adm
                 System.out.println("5: Menu"); // Entrando como ADM
                 opcao = in.nextInt();
                 switch (opcao) {
-                    case 1 -> principalE.AddEstoquePorEtapas(in);
-                    case 2 -> {
+                    case 1:
+                        principalE.AddEstoquePorEtapas(in);
+                        break;
+                    case 2:
                         System.out.println("Digite o id do produto 📝");
                         principalE.removerProduto(in.nextInt());
-                    }
-                    case 3 -> {
+                        break;
+                    case 3:
                         System.out.println("Digite o id do produto 📝");
                         principalE.removerProduto(in.nextInt());
-                    }
-                    case 4 -> principalE.getEstoque().stream().forEach(p -> System.out.println(p));
-                    case 5 -> {
+                        break;
+                    case 4:
+                        principalE.getEstoque().forEach(p -> System.out.println(p));
+                        break;
+                    case 5:
                         menu(user);
-                    }
-                    default -> throw new AssertionError();
+                        break;
+                    default:
+                        System.out.println("Erro, digite um dos numeros mostrados");
+                        break;
                 }
             }
         }
@@ -106,8 +116,8 @@ public class MenuBack {
         }
 
         if (escolha == 2) {
-        } else {
-            menu(user);
+            user = principalEC.menuLogin(in, principalGC);
+            BDestoque.salvarInfoEmArquivo(principalE.getEstoque());  // voltar para a parte de login
         }
     }
 

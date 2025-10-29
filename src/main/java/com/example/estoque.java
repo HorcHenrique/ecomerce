@@ -12,7 +12,11 @@ import javax.net.ssl.HttpsURLConnection;
 public class estoque {
     private final ArrayList<produtos> Estoque = new ArrayList<>(); // CRIANDO VETOR ESTOQUE
 
-    public estoque() {
+    public void exportEstoque() {
+        BDestoque.salvarInfoEmArquivo(Estoque);
+    }
+    public void inportEstoque() {
+        BDestoque.puxarInfoEstoque(this);
     }
 
     public void AddEstoquePorEtapas(Scanner in) {
