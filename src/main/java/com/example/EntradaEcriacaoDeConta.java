@@ -30,7 +30,7 @@ public class EntradaEcriacaoDeConta {
                         return paraLogar;
                 }
                 case 3 -> {
-                    
+
                 }
                 default -> System.out.println("Opcao invalida, tente novamente.");
             }
@@ -94,9 +94,10 @@ public class EntradaEcriacaoDeConta {
         }
         System.out.println("📝 Digite seu cpf");
         manter = true;
+        final long TAXA_DE_SEGURANCA_NRO_LONG = 100000000000L;
         while (manter) {
             try {
-                cpf = in.nextLong();
+                cpf = in.nextLong() + TAXA_DE_SEGURANCA_NRO_LONG;
                 in.nextLine(); // consume newline after nextLong
                 Excecoes.cpfInvalido(cpf);
                 manter = false;

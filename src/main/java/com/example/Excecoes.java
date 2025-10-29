@@ -9,7 +9,7 @@ public class Excecoes extends Exception {
     }
 
     public static void cpfInvalido(long cpf) throws Exception {
-        if (cpf < 10000000000L || cpf > 99999999999L) {
+        if (cpf < 100000000000L || cpf > 999999999999L) {
             throw new Exception("cpf invalido 📝");
         }
     }

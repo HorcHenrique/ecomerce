@@ -1,4 +1,5 @@
 package com.example;
+
 import java.security.Principal;
 import java.util.Scanner;
 
@@ -8,17 +9,16 @@ public class MenuBack {
     estoque principalE = new estoque();
     EntradaEcriacaoDeConta principalEC = new EntradaEcriacaoDeConta();
     servicoDeVendas principalV = new servicoDeVendas();
-    cliente user = principalEC.menuLogin(in, principalGC); //aq o user ja faz o login
+    cliente user = principalEC.menuLogin(in, principalGC); // aq o user ja faz o login
 
     public MenuBack() {
-        principalE.inportEstoque();    //inporta o estoque da classe de filewriter
+        principalE.inportEstoque(); // inporta o estoque da classe de filewriter
     }
 
     public void interfLogar() {
         menu(user);
 
     }
-
 
     public void menu(cliente user) {
         System.out.println("Bem vindo a loja");
@@ -36,7 +36,7 @@ public class MenuBack {
                 System.out.println("1: Adcionar Produtos");
                 System.out.println("2: Remover Produtos");
                 System.out.println("3: Alterar Valor de Produto");
-                System.out.println("4: Consultar Produtos do estoque");//adicionar metodo q transforma em adm
+                System.out.println("4: Consultar Produtos do estoque");// adicionar metodo q transforma em adm
                 System.out.println("5: Promover conta cliente para ADM");
                 System.out.println("6: Menu"); // Entrando como ADM
                 opcao = in.nextInt();
@@ -57,8 +57,9 @@ public class MenuBack {
                         break;
                     case 5:
                         System.out.println("Digite o cpf do cliente");
-                        long cpf = in.nextLong();
-                        principalGC.transformarEmAdmPorCpf(cpf);   
+                        long TAXA_DE_SEGURANCA_NRO_LONG = 100000000000L;
+                        long cpf = in.nextLong() + TAXA_DE_SEGURANCA_NRO_LONG;
+                        principalGC.transformarEmAdmPorCpf(cpf);
                     case 6:
                         menu(user);
                         break;
@@ -99,8 +100,8 @@ public class MenuBack {
                                 String nome = "";
                                 while (true) {
                                     try {
-                                            nome = in.nextLine();
-                                            break;
+                                        nome = in.nextLine();
+                                        break;
                                     } catch (Exception e) {
                                         System.out.println("digite letras 😂");
                                     }
@@ -108,8 +109,8 @@ public class MenuBack {
                                 user.Pessoal.remover(nome);
                                 break;
                             case 3:
-                            Checkout principalCH = new Checkout();
-                            principalCH.MenuCheckout(user, in, user.Pessoal);
+                                Checkout principalCH = new Checkout();
+                                principalCH.MenuCheckout(user, in, user.Pessoal);
                             default:
                                 throw new AssertionError();
                         }
@@ -123,7 +124,7 @@ public class MenuBack {
 
         if (escolha == 2) {
             user = principalEC.menuLogin(in, principalGC);
-            BDestoque.salvarInfoEmArquivo(principalE.getEstoque());  // voltar para a parte de login
+            BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); // voltar para a parte de login
         }
     }
 

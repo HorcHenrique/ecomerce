@@ -18,7 +18,6 @@ public class GerenciadoDeCliente {
                 Clientes.put(Henrique_Horch_ADM_PERMANENTE, "ADM");
     }
 
-    // senha do adm Hcph2007
     public void addCliente(cliente a) {
         Clientes.put(a, "cliente");
     }
