@@ -23,28 +23,38 @@ public class BDclientesCadastrados {
             e.printStackTrace();
         }
     }
-    public void puxarClientesPorTXT(){
-        try (BufferedReader leitor = new BufferedReader(new FileReader("clientes.txt"))){
-        String linha;
-        while((linha = leitor.readLine()) != null){
-            String[] partes = linha.split(",");
-            if (partes.length < 6) {
-                continue;
-            }
-            String nome = partes[0];
-            String endereco = partes[1];
-            long cpf = Long.parseLong(partes[2]);
-            String email = partes[3];
-            int nascimento = Integer.parseInt(partes[4]);
-            String senha = partes[5];
 
-            cliente adicionar = new cliente(nome, endereco, cpf, email, nascimento, senha);
-            ArmazenamentoDeClientes.add(adicionar);
-            
-        }
+    public void puxarClientesPorTXT() {
+        try (BufferedReader leitor = new BufferedReader(new FileReader("clientes.txt"))) {
+            String linha;
+            while ((linha = leitor.readLine()) != null) {
+                String[] partes = linha.split(",");
+                if (partes.length < 6) {
+                    continue;
+                }
+                String nome = partes[0];
+                String endereco = partes[1];
+                long cpf = Long.parseLong(partes[2]);
+                String email = partes[3];
+                int nascimento = Integer.parseInt(partes[4]);
+                String senha = partes[5];
+
+                cliente adicionar = new cliente(nome, endereco, cpf, email, nascimento, senha);
+                ArmazenamentoDeClientes.add(adicionar);
+
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public cliente verificacaoparaLogin(String email, String senha) {
+        for (cliente a : ArmazenamentoDeClientes) {
+            if ((email.equals(a.getEmail())) && senha.equals(a.getSenha())) {
+                return a;
+            }
+        }
+        return null;
     }
 
 }
