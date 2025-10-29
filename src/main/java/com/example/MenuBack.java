@@ -1,4 +1,5 @@
 package com.example;
+import java.security.Principal;
 import java.util.Scanner;
 
 public class MenuBack {
@@ -36,7 +37,8 @@ public class MenuBack {
                 System.out.println("2: Remover Produtos");
                 System.out.println("3: Alterar Valor de Produto");
                 System.out.println("4: Consultar Produtos do estoque");//adicionar metodo q transforma em adm
-                System.out.println("5: Menu"); // Entrando como ADM
+                System.out.println("5: Promover conta cliente para ADM");
+                System.out.println("6: Menu"); // Entrando como ADM
                 opcao = in.nextInt();
                 switch (opcao) {
                     case 1:
@@ -54,6 +56,10 @@ public class MenuBack {
                         principalE.getEstoque().forEach(p -> System.out.println(p));
                         break;
                     case 5:
+                        System.out.println("Digite o cpf do cliente");
+                        long cpf = in.nextLong();
+                        principalGC.transformarEmAdmPorCpf(cpf);   
+                    case 6:
                         menu(user);
                         break;
                     default:

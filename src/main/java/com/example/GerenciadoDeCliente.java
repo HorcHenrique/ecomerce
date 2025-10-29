@@ -16,9 +16,13 @@ public class GerenciadoDeCliente {
         Clientes.put(a, "cliente");
     }
 
-    public void transformarADM(cliente a) {
-        if (Clientes.containsKey(a)) {
-            Clientes.put(a, "ADM");
+    public void transformarEmAdmPorCpf(long cpf) {
+
+        for (Map.Entry<cliente, String> objMap : Clientes.entrySet()) {
+            cliente a = objMap.getKey();
+            if (a.getCPF() == cpf) {
+                Clientes.put(a, "ADM");
+            }
         }
     }
 
@@ -37,7 +41,8 @@ public class GerenciadoDeCliente {
             for (Map.Entry<cliente, String> entry : Clientes.entrySet()) {
                 cliente a = entry.getKey();
                 armazenamentoClientesnoTXT.append(a.getNome() + "," + a.getEndereco() + "," + a.getCPF()
-                        + "," + a.getEmail() + "," + a.getNascimento() + "," + a.getSenha() + "," + entry.getValue() + "\n");
+                        + "," + a.getEmail() + "," + a.getNascimento() + "," + a.getSenha() + "," + entry.getValue()
+                        + "\n");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -49,7 +54,7 @@ public class GerenciadoDeCliente {
             String linha;
             while ((linha = leitor.readLine()) != null) {
                 String[] partes = linha.split(",");
-            
+
                 if (partes.length < 7) {
                     continue;
                 }
@@ -73,6 +78,7 @@ public class GerenciadoDeCliente {
     }
 
     public cliente verificacaoparaLogin(String email, String senha) {
+
         for (cliente a : Clientes.keySet()) {
             if ((email.equals(a.getEmail())) && senha.equals(a.getSenha())) {
                 return a;
