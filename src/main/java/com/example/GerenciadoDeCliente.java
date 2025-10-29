@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -33,9 +34,10 @@ public class GerenciadoDeCliente {
 
     public void salvarClientesEmTXT() {
         try (BufferedWriter armazenamentoClientesnoTXT = new BufferedWriter(new FileWriter("clientes.txt"))) {
-            for (cliente a : Clientes.keySet()) {
+            for (Map.Entry<cliente, String> entry : Clientes.entrySet()) {
+                cliente a = entry.getKey();
                 armazenamentoClientesnoTXT.append(a.getNome() + "," + a.getEndereco() + "," + a.getCPF()
-                        + "," + a.getEmail() + "," + a.getNascimento() + "," + a.getSenha() + "\n");
+                        + "," + a.getEmail() + "," + a.getNascimento() + "," + a.getSenha() + "," + entry.getValue() + "\n");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -47,7 +49,8 @@ public class GerenciadoDeCliente {
             String linha;
             while ((linha = leitor.readLine()) != null) {
                 String[] partes = linha.split(",");
-                if (partes.length < 6) {
+            
+                if (partes.length < 7) {
                     continue;
                 }
                 String nome = partes[0];
@@ -56,10 +59,13 @@ public class GerenciadoDeCliente {
                 String email = partes[3];
                 int nascimento = Integer.parseInt(partes[4]);
                 String senha = partes[5];
-
+                String tipo = partes[6];
                 cliente adicionar = new cliente(nome, endereco, cpf, email, nascimento, senha);
-                ArmazenamentoDeClientes.add(adicionar);
-
+                if ("ADM".equals(tipo)) {
+                    Clientes.put(adicionar, "ADM");
+                } else {
+                    Clientes.put(adicionar, "cliente");
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -67,7 +73,7 @@ public class GerenciadoDeCliente {
     }
 
     public cliente verificacaoparaLogin(String email, String senha) {
-        for (cliente a : ArmazenamentoDeClientes) {
+        for (cliente a : Clientes.keySet()) {
             if ((email.equals(a.getEmail())) && senha.equals(a.getSenha())) {
                 return a;
             }
