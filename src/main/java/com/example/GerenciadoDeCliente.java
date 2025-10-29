@@ -12,6 +12,13 @@ import java.util.ArrayList;
 public class GerenciadoDeCliente {
     LinkedHashMap<cliente, String> Clientes = new LinkedHashMap<>();
 
+    public GerenciadoDeCliente() {
+        cliente Henrique_Horch_ADM_PERMANENTE = new cliente("Henrique Carlesso Pereira Horch",
+                "Rua verissimo rosa 757, ap 704", 10493519030L, "hhorchenrique@gmail.com", 13032007, "Hcph2007");
+                Clientes.put(Henrique_Horch_ADM_PERMANENTE, "ADM");
+    }
+
+    // senha do adm Hcph2007
     public void addCliente(cliente a) {
         Clientes.put(a, "cliente");
     }
