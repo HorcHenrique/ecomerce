@@ -8,18 +8,18 @@ public class MenuBack {
     estoque principalE = new estoque();
     EntradaEcriacaoDeConta principalEC = new EntradaEcriacaoDeConta();
     servicoDeVendas principalV = new servicoDeVendas();
-    cliente user = principalEC.menuLogin(in, principalGC); // aq o user ja faz o login
+    cliente user = principalEC.menuLogin(in, principalGC);
 
     public MenuBack() {
         principalE.inportEstoque(); // inporta o estoque da classe de filewriter
     }
 
     public void interfLogar() {
-        menu(user);
-
+        menu();
     }
 
-    public void menu(cliente user) {
+    public void menu() {
+
         System.out.println("Bem vindo a loja");
         System.out.println("entrar como:");
         if (principalGC.verificacaoDeEntrada(user)) {
@@ -60,7 +60,7 @@ public class MenuBack {
                         long cpf = in.nextLong() + TAXA_DE_SEGURANCA_NRO_LONG;
                         principalGC.transformarEmAdmPorCpf(cpf);
                     case 6:
-                        menu(user);
+                        menu();
                         break;
                     default:
                         System.out.println("Erro, digite um dos numeros mostrados");
@@ -124,7 +124,7 @@ public class MenuBack {
         if (escolha == 2) {
             user = principalEC.menuLogin(in, principalGC);
             BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); // voltar para a parte de login
-            menu(user);
+            menu();
         }
     }
 
