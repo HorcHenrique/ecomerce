@@ -16,9 +16,10 @@ public class MenuBack {
     public void interfLogar() {
         menu();
     }
-
+    
+    cliente user = principalEC.menuLogin(in, principalGC);
     public void menu() {
-        cliente user = principalEC.menuLogin(in, principalGC);
+        
         clearTerminal.clear();
         System.out.println("Bem vindo a loja");
         System.out.println("entrar como:");
@@ -32,6 +33,7 @@ public class MenuBack {
         if (escolha == 0 && principalGC.verificacaoDeEntrada(user)) {
             int opcao = 0;
             while (opcao != 5) {
+                clearTerminal.clear();
                 System.out.println("1: Adcionar Produtos");
                 System.out.println("2: Remover Produtos");
                 System.out.println("3: Alterar Valor de Produto");
@@ -41,7 +43,7 @@ public class MenuBack {
                 opcao = in.nextInt();
                 switch (opcao) {
                     case 1:
-                        principalE.AddEstoquePorEtapas(in);
+                        principalE.AddEstoque(principalE.AddEstoquePorEtapas(in));
                         break;
                     case 2:
                         System.out.println("Digite o id do produto 📝");
@@ -60,6 +62,7 @@ public class MenuBack {
                         long cpf = in.nextLong() + TAXA_DE_SEGURANCA_NRO_LONG;
                         principalGC.transformarEmAdmPorCpf(cpf);
                     case 6:
+                        BDestoque.salvarInfoEmArquivo(principalE.getEstoque());
                         menu();
                         break;
                     default:

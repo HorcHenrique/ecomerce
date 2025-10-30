@@ -8,9 +8,6 @@ public class App {
 
     }
 
-    //loop infinito no email senha 
-    //Adicionar txt de produtos pra iniciar a loja 
-    //adicionar clear terminal nas opereacoes por questoes esteticas 
-    //problema na criacao de nome 
-
+    //problema na chamada do mreu carrinho
+    //produto n esta sendo enco0ntrado 
 }  

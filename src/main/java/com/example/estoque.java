@@ -12,6 +12,7 @@ import javax.net.ssl.HttpsURLConnection;
 public class estoque {
     private final ArrayList<produtos> Estoque = new ArrayList<>(); // CRIANDO VETOR ESTOQUE
 
+
     public void exportEstoque() {
         BDestoque.salvarInfoEmArquivo(Estoque);
     }
@@ -19,7 +20,7 @@ public class estoque {
         BDestoque.puxarInfoEstoque(this);
     }
 
-    public void AddEstoquePorEtapas(Scanner in) {
+    public produtos AddEstoquePorEtapas(Scanner in) {
         double formato;
         while (true) {
             try {
@@ -110,7 +111,7 @@ public class estoque {
             }
 
             produtoFisico x = new produtoFisico(nome, descricao, precoBase, dimensao, peso, estoque);
-            Estoque.add(x);
+            return x;
         } else {
             String URLproduto;
             while (true) {
@@ -159,7 +160,7 @@ public class estoque {
                 }
             }
             produtoDigital x = new produtoDigital(nome, descricao, precoBase, UrlFinal, tamanhoEmGB);
-            Estoque.add(x);
+            return x;
         }
     }
 
