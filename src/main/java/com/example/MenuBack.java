@@ -8,7 +8,6 @@ public class MenuBack {
     estoque principalE = new estoque();
     EntradaEcriacaoDeConta principalEC = new EntradaEcriacaoDeConta();
     servicoDeVendas principalV = new servicoDeVendas();
-    cliente user = principalEC.menuLogin(in, principalGC);
 
     public MenuBack() {
         principalE.inportEstoque(); // inporta o estoque da classe de filewriter
@@ -19,7 +18,8 @@ public class MenuBack {
     }
 
     public void menu() {
-
+        cliente user = principalEC.menuLogin(in, principalGC);
+        clearTerminal.clear();
         System.out.println("Bem vindo a loja");
         System.out.println("entrar como:");
         if (principalGC.verificacaoDeEntrada(user)) {
@@ -75,16 +75,19 @@ public class MenuBack {
                 System.out.println("Bem vindo a loja!");
                 System.out.println("1: Comprar");
                 System.out.println("2: Meu Carrinho");
-                System.out.println("3: Sair");
+                System.out.println("3: Checkout");
                 opcao = in.nextInt();
 
                 switch (opcao) {
                     case 1 -> {
+                        clearTerminal.clear();
+                        BDestoque.puxarInfoEstoque(principalE);
                         principalV.ComecoDeVenda(principalE, in, principalGC);
                     }
                     case 2 -> {
                         int op = 0;
                         while (op != 4) {
+                            clearTerminal.clear();
                             System.out.println("1: mostrar todos os produtos");
                             System.out.println("2: Remover produto");
                             System.out.println("3: Checkout");
@@ -92,9 +95,11 @@ public class MenuBack {
                         }
                         switch (op) {
                             case 1:
+                                clearTerminal.clear();
                                 user.Pessoal.EXPORT();
                                 break;
                             case 2:
+                                clearTerminal.clear();
                                 System.out.println("Digite o nome do produto q vc quer remover 😟");
                                 String nome = "";
                                 while (true) {
@@ -108,8 +113,12 @@ public class MenuBack {
                                 user.Pessoal.remover(nome);
                                 break;
                             case 3:
+                                clearTerminal.clear();
                                 Checkout principalCH = new Checkout();
                                 principalCH.MenuCheckout(user, in, user.Pessoal);
+                            case 4:
+                                clearTerminal.clear();
+                                menu();
                             default:
                                 throw new AssertionError();
                         }
@@ -122,9 +131,11 @@ public class MenuBack {
         }
 
         if (escolha == 2) {
+            clearTerminal.clear();
             user = principalEC.menuLogin(in, principalGC);
-            BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); // voltar para a parte de login
-            menu();
+            BDestoque.salvarInfoEmArquivo(principalE.getEstoque());
+            principalGC.salvarClientesEmTXT();
+
         }
     }
 

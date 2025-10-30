@@ -6,7 +6,9 @@ public class EntradaEcriacaoDeConta {
 
     public cliente menuLogin(Scanner in, GerenciadoDeCliente a) {
         int opcao = 0;
+        a.puxarClientesPorTXT(); // pega os usurarios cadastradsos do txt
         while (opcao != 3) {
+            clearTerminal.clear();
             System.out.println("Antes de comecar suas compras faca login ou crie uma conta nova");
             System.out.println("1: sign-in");
             System.out.println("2: Log-in");
@@ -22,15 +24,20 @@ public class EntradaEcriacaoDeConta {
 
             switch (opcao) {
                 case 1 -> {
+                    clearTerminal.clear();
                     signIn(in, a);
+                    break;
                 }
                 case 2 -> {
-                    cliente paraLogar = logIn(in, a);
-                    if (paraLogar != null)
-                        return paraLogar;
+                    clearTerminal.clear();
+                    cliente user = logIn(in, a);
+                    return user;
+                        
                 }
                 case 3 -> {
-
+                    clearTerminal.clear();
+                    System.exit(3);
+                    break;
                 }
                 default -> System.out.println("Opcao invalida, tente novamente.");
             }
@@ -41,6 +48,7 @@ public class EntradaEcriacaoDeConta {
     public cliente logIn(Scanner in, GerenciadoDeCliente a) {
 
         while (true) {
+            clearTerminal.clear();
             System.out.println("Digite seu e-mail");
             String email = in.nextLine();
             System.out.println("Digite a senha");
@@ -68,6 +76,7 @@ public class EntradaEcriacaoDeConta {
         int nascimento = 0;
         String senha = "";
 
+        clearTerminal.clear();
         System.out.println("📝 Digite seu nome completo: ");
         boolean manter = true;
         while (manter) {
@@ -77,10 +86,9 @@ public class EntradaEcriacaoDeConta {
                 manter = false;
             } catch (Exception e) {
                 System.out.println("Entrada inválida, Digite seu nome e sobrenome 🤪");
-                in.nextLine();
             }
         }
-
+        clearTerminal.clear();
         System.out.println("📝 Digite seu endereco");
         manter = true;
         while (manter) {
@@ -92,6 +100,7 @@ public class EntradaEcriacaoDeConta {
                 System.out.println("Entrada Invalida, digite palavras 😛");
             }
         }
+        clearTerminal.clear();
         System.out.println("📝 Digite seu cpf");
         manter = true;
         final long TAXA_DE_SEGURANCA_NRO_LONG = 100000000000L;
@@ -103,9 +112,10 @@ public class EntradaEcriacaoDeConta {
                 manter = false;
             } catch (Exception e) {
                 System.out.println("Entrada inválida, digite um cpf valido com apenas numeros 🙂");
-                in.nextLine();
+
             }
         }
+        clearTerminal.clear();
         System.out.println("📝 Digite seu email");
         manter = true;
         while (manter) {
@@ -115,10 +125,10 @@ public class EntradaEcriacaoDeConta {
                 manter = false;
             } catch (Exception e) {
                 System.out.println("Entrada inválida, digite seu email com @ 😟");
-                in.nextLine();
+
             }
         }
-
+        clearTerminal.clear();
         System.out.println("Digite sua data de nascimento, digite tudo junto 🤨");
         manter = true;
         while (manter) {
@@ -128,9 +138,10 @@ public class EntradaEcriacaoDeConta {
                 manter = false;
             } catch (Exception e) {
                 System.out.println("Entrada inválida. Digite apenas numeros ☠️");
-                in.nextLine();
+
             }
         }
+        clearTerminal.clear();
         try {
             System.out.println("📝 Digite sua senha:");
             System.out.println("No minimo 1 letra maisucula 🦾");
@@ -143,12 +154,12 @@ public class EntradaEcriacaoDeConta {
         }
 
         cliente x = new cliente(nome, endereco, cpf, email, nascimento, senha);
-        // register the new cliente in the provided GerenciadoDeCliente
+
         try {
-            a.Clientes.put(x, senha);
+            a.Clientes.put(x, "cliente");
             System.out.println("Conta criada com sucesso!");
         } catch (Exception e) {
-            // fallback: just notify
+
             System.out.println("Conta criada, mas nao foi possivel registrar no gerenciador de clientes.");
         }
 

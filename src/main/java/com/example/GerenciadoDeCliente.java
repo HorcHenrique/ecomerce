@@ -30,6 +30,7 @@ public class GerenciadoDeCliente {
     }
 
     public boolean verificacaoDeEntrada(cliente a) {
+        if(a != null){
         String tipo = Clientes.keySet().stream()
                 .filter(p -> p.getCPF() == (a.getCPF()))
                 .findFirst()
@@ -37,6 +38,8 @@ public class GerenciadoDeCliente {
                 .orElse(null);
 
         return "ADM".equals(tipo);
+        }
+        return false;
     }
 
     public void salvarClientesEmTXT() {
