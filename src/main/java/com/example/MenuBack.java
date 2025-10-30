@@ -74,6 +74,7 @@ public class MenuBack {
         }
 
         if (escolha == 1) {
+            clearTerminal.clear();
             int opcao = 0;
             while (opcao != 3) {
                 System.out.println("Bem vindo a loja!");
@@ -96,6 +97,7 @@ public class MenuBack {
                             System.out.println("2: Remover produto");
                             System.out.println("3: Checkout");
                             System.out.println("4: voltar");
+                            op = in.nextInt();
                         }
                         switch (op) {
                             case 1:
