@@ -16,10 +16,11 @@ public class MenuBack {
     public void interfLogar() {
         menu();
     }
-    
+
     cliente user = principalEC.menuLogin(in, principalGC);
+
     public void menu() {
-        
+
         clearTerminal.clear();
         System.out.println("Bem vindo a loja");
         System.out.println("entrar como:");
@@ -78,7 +79,7 @@ public class MenuBack {
                 System.out.println("Bem vindo a loja!");
                 System.out.println("1: Comprar");
                 System.out.println("2: Meu Carrinho");
-                System.out.println("3: Checkout");
+                System.out.println("3: Sair");
                 opcao = in.nextInt();
 
                 switch (opcao) {
@@ -125,7 +126,9 @@ public class MenuBack {
                             default:
                                 throw new AssertionError();
                         }
-
+                    }
+                    case 3 -> {
+                        menu();
                     }
                     default -> throw new AssertionError();
                 }
