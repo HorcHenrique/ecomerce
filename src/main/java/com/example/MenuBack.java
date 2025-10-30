@@ -1,6 +1,5 @@
 package com.example;
 
-import java.security.Principal;
 import java.util.Scanner;
 
 public class MenuBack {
@@ -125,6 +124,7 @@ public class MenuBack {
         if (escolha == 2) {
             user = principalEC.menuLogin(in, principalGC);
             BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); // voltar para a parte de login
+            menu(user);
         }
     }
 

@@ -6,9 +6,6 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.List;
-import java.util.ArrayList;
-
 public class GerenciadoDeCliente {
     LinkedHashMap<cliente, String> Clientes = new LinkedHashMap<>();
 
@@ -51,7 +48,7 @@ public class GerenciadoDeCliente {
                         + "\n");
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("n, foi possivel salvar as informacoes");
         }
     }
 
@@ -79,7 +76,7 @@ public class GerenciadoDeCliente {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("iniciano programa do zero");
         }
     }
 
