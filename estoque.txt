@@ -1,0 +1,107 @@
+Smartphone Samsung Galaxy S23,Flagship Android com câmera de 200MP,3999.99,10,180,50
+iPhone 15 Pro Max,Apple flagship com chip A17 Pro,5999.99,12,221,30
+Notebook Dell Inspiron 15,Laptop para trabalho e estudos,2899.99,15,2300,25
+MacBook Air M3,Ultraportátil com chip Apple M3,7999.99,13,1240,15
+Tablet iPad Pro 12.9,Tablet profissional com display Liquid Retina,4899.99,11,682,20
+Smart TV LG OLED 55,TV OLED 4K com Dolby Vision,3999.99,55,18200,10
+Fone Sony WH-1000XM5,Fone over-ear com cancelamento de ruído,1799.99,8,250,40
+Smartwatch Apple Watch Series 9,Relógio inteligente com ECG,2899.99,3,52,35
+Console PlayStation 5,Console de videogame 4K 120Hz,4499.99,15,4500,8
+Xbox Series X,Console 4K com Game Pass,3899.99,15,4400,12
+Camera Canon EOS R6,Câmera mirrorless full-frame,8999.99,12,680,5
+Drone DJI Mini 3 Pro,Drone compacto com câmera 4K,4899.99,5,249,18
+Monitor Dell 27 4K,Monitor UHD para trabalho criativo,1899.99,27,5200,22
+Teclado Mecânico Logitech G913,Teclado sem fio low-profile,1299.99,5,810,30
+Mouse Razer DeathAdder V3,Mouse gamer ergonômico,499.99,2,63,45
+SSD Samsung 1TB NVMe,SSD NVMe M.2 para games,599.99,1,8,60
+Processador Intel Core i9-14900K,Processador top de linha para gaming,3299.99,2,45,12
+Placa de Vídeo RTX 4090,GPU flagship para 4K gaming,12999.99,15,2200,3
+Headset HyperX Cloud II,Headset gamer com som surround,699.99,6,320,28
+Webcam Logitech Brio 4K,Webcam 4K para streaming,1299.99,3,150,20
+Impressora Epson EcoTank,Impressora com sistema de tanque,1299.99,40,5500,14
+Roteador TP-Link Archer AXE75,Roteador Wi-Fi 6E tri-band,899.99,10,680,25
+Caixa de Som JBL Flip 6,Caixa Bluetooth à prova d'água,499.99,5,550,35
+Smart Speaker Amazon Echo Dot,Assistente virtual com Alexa,299.99,4,341,50
+Laptop Gamer Acer Predator,Laptop para gaming com RTX 4060,6999.99,16,2500,9
+Tablet Samsung Galaxy Tab S9,Tablet Android com S Pen,3299.99,11,498,18
+Monitor Gamer ASUS 27,Monitor 240Hz para gaming,2199.99,27,4800,16
+Teclado Keychron K8,Teclado mecânico Bluetooth,699.99,4,800,32
+Mouse Logitech MX Master 3S,Mouse ergonômico para produtividade,799.99,3,141,27
+SSD Kingston 2TB SATA,SSD SATA para armazenamento,899.99,2,50,40
+Processador AMD Ryzen 7 7800X3D,Processador para gaming com V-Cache,2599.99,2,40,15
+Placa Mãe ASUS ROG Strix,Placa mãe AMD X670E,2899.99,12,1800,7
+Gabinete Gamer NZXT H9,Gabinete mid-tower com vidro,999.99,20,11000,11
+Fonte Corsair RM1000e,Fonte 1000W 80 Plus Gold,1299.99,6,1600,13
+Cooler Deepcool AK620,Cooler CPU de alto desempenho,499.99,4,1550,24
+Mousepad SteelSeries QcK,Mousepad gamer XXL,199.99,3,350,65
+Controle Xbox Wireless,Controle sem fio para PC/Xbox,499.99,2,270,38
+Controle DualSense PS5,Controle sem fio para PS5/PC,549.99,2,280,29
+Cadeira Gamer DXRacer,Cadeira ergonômica para gaming,1899.99,25,28000,6
+Mesa Gamer Madesa,Mesa com apoio para monitor,899.99,120,25000,8
+Smart TV Samsung 65 4K,TV QLED 4K Smart TV,3299.99,65,23800,9
+Soundbar Samsung HW-Q800B,Soundbar 5.1.2 com Dolby Atmos,1899.99,12,3600,12
+Projetor Epson Home Cinema 3800,Projetor 4K para home theater,6999.99,15,11000,4
+Kindle Paperwhite 11ª,Leitor de e-books com luz embutida,799.99,2,205,42
+GoPro Hero 12 Black,Câmera de ação 5.3K,2499.99,3,154,26
+Smart Lock Yale,Feixe digital com conectividade,899.99,5,450,19
+Robot Aspirador Roborock S8,Aspirador robô com mopa,2999.99,14,4200,7
+Ar Condicionado Split LG,Ar condicionado 12000 BTUs,2199.99,25,32000,5
+Purificador de Ar Philips,Purificador com filtro HEPA,1299.99,8,7500,11
+Cafeteira Nespresso Vertuo,Cafeteira com cápsulas,899.99,10,3200,23
+Air Fryer Mondial,Air fryer 5L digital,599.99,8,4200,34
+Liquidificador Oster,Liquidificador 600W com jarra de vidro,299.99,6,2800,29
+Mixer Britânia,Mixer com 12 velocidades,199.99,4,1500,41
+Smartphone Xiaomi Redmi Note 13,Smartphone intermediário com câmera 108MP,1499.99,7,185,55
+iPhone 14,Smartphone Apple com chip A15,3999.99,8,172,25
+Notebook Lenovo Ideapad 3,Laptop básico para estudos,1999.99,14,1600,20
+Tablet Lenovo Tab M10,Tablet Android econômico,899.99,9,460,30
+Fone Edifier W820NB,Fone over-ear com ANC,399.99,6,220,48
+Smartwatch Samsung Galaxy Watch 6,Relógio inteligente com Wear OS,1299.99,2,34,32
+Monitor AOC 24,Monitor Full HD 75Hz,699.99,24,3200,28
+Teclado Multilaser Warrior,Teclado membrana gamer,99.99,3,600,75
+Mouse Microsoft Basic,Mouse óptico USB,49.99,1,80,90
+HD Externo Seagate 2TB,HD externo USB 3.0,499.99,2,160,45
+Memória RAM Corsair 16GB,Memória DDR5 5600MHz,599.99,1,40,35
+Placa de Vídeo RTX 4060,GPU para 1080p gaming,2899.99,8,2000,9
+Headset JBL Tune 510BT,Headset Bluetooth on-ear,299.99,4,150,52
+Webcam Microsoft LifeCam,Webcam HD 720p,199.99,2,80,38
+Impressora HP Deskjet 2776,Impressora multifuncional,499.99,35,4200,16
+Roteador D-Link DIR-825,Roteador Wi-Fi dual band,299.99,8,380,33
+Caixa de Som Multilaser,Caixa Bluetooth portátil,149.99,3,400,47
+Smart Speaker Google Nest Mini,Assistente com Google Assistant,249.99,2,181,58
+Laptop Apple MacBook Pro 16,Laptop profissional com M3 Pro,14999.99,16,2200,3
+Tablet Apple iPad Air,Tablet com chip M1,4299.99,11,458,12
+Monitor LG UltraWide 34,Monitor ultrawide 3440x1440,2899.99,34,6500,8
+Teclado Apple Magic Keyboard,Teclado slim com Touch ID,1299.99,2,230,18
+Mouse Apple Magic Mouse,Mouse multitouch sem fio,799.99,1,100,22
+SSD Western Digital 4TB,SSD NVMe de alta capacidade,1999.99,3,10,14
+Processador Intel Core i5-13600K,Processador mid-range para gaming,1799.99,2,35,21
+Placa Mãe Gigabyte B760,Placa mãe Intel LGA 1700,1199.99,10,1200,17
+Gabinete Cooler Master TD500,Gabinete com airflow otimizado,699.99,18,8500,13
+Fonte Gigabyte 750W,Fonte 750W 80 Plus Bronze,499.99,5,1800,26
+Water Cooler Corsair H100i,Water cooler 240mm RGB,899.99,4,700,19
+Mousepad HyperX Fury S,Mousepad speed surface,149.99,2,300,42
+Controle Nintendo Switch Pro,Controle para Switch/PC,499.99,3,246,24
+Volante Logitech G923,Volante com force feedback,1999.99,15,2200,6
+Cadeira de Escritório Flexform,Cadeira ergonômica executiva,1299.99,20,18000,9
+Mesa de Escritório Ortobom,Mesa retangular 140cm,599.99,140,22000,11
+Smart TV TCL 50 4K,TV 4K Google TV,1999.99,50,12500,14
+Soundbar LG SN4,Soundbar 2.1 com subwoofer,899.99,8,2800,20
+Projetor BenQ TH671ST,Projetor gaming 1080p,3499.99,12,2600,5
+E-reader Kobo Clara 2E,Leitor de e-books 6",699.99,2,166,27
+Câmera Instax Mini 12,Câmera instantânea Fujifilm,499.99,4,304,31
+Smart Plug Intelbras,Tomada inteligente Wi-Fi,129.99,1,80,67
+Aspirador de Pó Electrolux,Aspirador vertical sem fio,799.99,10,2500,22
+Ventilador Arno Turbo,Ventilador de mesa 30cm,199.99,6,1800,45
+Umidificador Mondial,Umidificador 2L ultrassônico,299.99,5,1200,29
+Sanduicheira Britânia,Sanduicheira grill dupla,149.99,4,1200,38
+Jogo de Panelas Tramontina,Conjunto com 5 peças antiaderente,399.99,25,5000,16
+Smartphone Motorola Edge 40,Smartphone com carregamento rápido,2199.99,7,167,19
+Notebook Asus VivoBook 14,Laptop ultrafino com OLED,3299.99,14,1400,11
+Fone JBL Live 660NC,Fone wireless com noise canceling,599.99,5,220,33
+Smartwatch Amazfit GTS 4,Relógio smart com GPS,799.99,2,27,41
+Monitor Philips 32,Monitor 4K VA para escritório,1499.99,32,5500,17
+Teclado Logitech K380,Teclado Bluetooth multidispositivo,299.99,2,423,39
+Mouse Dell MS3320W,Mouse wireless ergonômico,199.99,2,85,52
+HD Externo WD 4TB,HD externo para backup,699.99,3,650,28
+Memória RAM Kingston 32GB,Kit 2x16GB DDR4 3200MHz,699.99,1,60,23
