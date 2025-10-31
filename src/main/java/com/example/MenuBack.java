@@ -1,6 +1,5 @@
 package com.example;
 
-
 import java.util.Scanner;
 
 public class MenuBack {
@@ -11,7 +10,7 @@ public class MenuBack {
     servicoDeVendas principalV = new servicoDeVendas();
 
     public MenuBack() {
-    
+
     }
 
     public void interfLogar() {
@@ -19,7 +18,8 @@ public class MenuBack {
     }
 
     cliente user = principalEC.menuLogin(in, principalGC);
-    public void menu(){
+
+    public void menu() {
         clearTerminal.clear();
         System.out.println("Bem vindo a loja");
         System.out.println("entrar como:");
@@ -50,11 +50,17 @@ public class MenuBack {
                         principalE.removerProduto(in.nextInt());
                         break;
                     case 3:
-                        System.out.println("Digite o id do produto 📝");
-                        principalE.removerProduto(in.nextInt());
-                        break;
+                        System.out.println("Digite o id do produto 📝"); // problema
+                        while (true) {
+                            try {
+                                int id = in.nextInt();
+                                principalE.alterarPreco(opcao, in);
+                            } catch (Exception a) {
+                                System.out.println("Digite um numero! 🥸");
+                            }
+                        }
                     case 4:
-                        principalE.getEstoque().forEach(p -> System.out.println(p));
+                        principalE.getEstoque().forEach(p -> System.out.println(p)); // problema
                         break;
                     case 5:
                         System.out.println("Digite o cpf do cliente");
@@ -140,8 +146,8 @@ public class MenuBack {
             clearTerminal.clear();
             user = principalEC.menuLogin(in, principalGC);
 
-            BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); //terminar o programa salvando
-                        //estoque e cliente
+            BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); // terminar o programa salvando
+            // estoque e cliente
 
         }
     }
