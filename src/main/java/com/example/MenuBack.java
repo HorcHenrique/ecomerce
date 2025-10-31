@@ -1,5 +1,6 @@
 package com.example;
 
+import java.security.Principal;
 import java.util.Scanner;
 
 public class MenuBack {
@@ -68,7 +69,7 @@ public class MenuBack {
                         long cpf = in.nextLong() + TAXA_DE_SEGURANCA_NRO_LONG;
                         principalGC.transformarEmAdmPorCpf(cpf);
                     case 6:
-                        BDestoque.salvarInfoEmArquivo(principalE.getEstoque());
+                        principalE.salvarInfoEmArquivo(principalE.getEstoque());
                         menu();
                         break;
                     default:
@@ -145,8 +146,7 @@ public class MenuBack {
         if (escolha == 2) {
             clearTerminal.clear();
             user = principalEC.menuLogin(in, principalGC);
-
-            BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); // terminar o programa salvando
+          principalE.salvarInfoEmArquivo(principalE.getEstoque()); // terminar o programa salvando
             // estoque e cliente
 
         }

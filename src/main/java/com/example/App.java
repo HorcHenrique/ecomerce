@@ -8,8 +8,7 @@ public class App {
 
     }
 
-    //problema na chamada do mreu carrinho
-    //produto n esta sendo enco0ntrado 
+    //progrma apaga todos os outros produtos na primeira inservcao 
 }  
 
 

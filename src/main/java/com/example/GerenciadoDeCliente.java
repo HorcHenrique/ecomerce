@@ -183,4 +183,5 @@ public class GerenciadoDeCliente {
         System.out.println("✅ " + duplicatasRemovidas + " duplicatas removidas.");
         salvarClientesEmTXT(); // Salva o Map limpo
     }
+    
 }
