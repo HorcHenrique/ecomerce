@@ -25,11 +25,11 @@ public class BDestoque {
                 if (a instanceof produtoFisico) {
                     produtoFisico pf = (produtoFisico) a;
                     BDestoque.append(virgula + "fisico" + virgula + pf.getDimensao() + virgula
-                            + pf.getPeso() + pf.getEstoque() + "\n");
+                            + pf.getPeso() + virgula + pf.getEstoque() + "\n");
                     // aq 10 mais identificacao de produto fisico
                 } else if (a instanceof produtoDigital) {
                     produtoDigital pd = (produtoDigital) a;
-                    BDestoque.append(virgula + "digital" + pd.getUrlDownload()
+                    BDestoque.append(virgula + "digital" + virgula + pd.getUrlDownload()
                             + virgula + pd.getTamanho() + "\n");
                     // aq 9 mais identificacao de produto digital
                 }

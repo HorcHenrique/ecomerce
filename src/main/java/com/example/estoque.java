@@ -20,9 +20,7 @@ public class estoque {
     public void exportEstoque() {
         BDestoque.salvarInfoEmArquivo(Estoque);
     }
-    public void inportEstoque() {
-        BDestoque.puxarInfoEstoque(this);
-    }
+    
 
     public produtos AddEstoquePorEtapas(Scanner in) {
         double formato;
@@ -170,12 +168,14 @@ public class estoque {
 
     public void AddEstoque(produtos x) {
         Estoque.add(x); // ADICIONANDO AO ESTOQUE
+        BDestoque.salvarInfoEmArquivo(Estoque);
     }
 
     public void removerProduto(int id) {
         boolean removed = Estoque.removeIf(p -> p.getID() == id);
         if (removed) {
             System.out.println("✅ Produto removido do estoque (ID: " + id + ")");
+            BDestoque.salvarInfoEmArquivo(Estoque);
         } else {
             System.out.println("❌ Produto com ID " + id + " nao encontrado no estoque");
         }
@@ -195,6 +195,7 @@ public class estoque {
         boolean x = a.setPrecoBase(in.nextDouble());
         if (x) {
             System.out.println("Operacao bem sucedida! 😀");
+            BDestoque.salvarInfoEmArquivo(Estoque);
         } else {
             System.out.println("ERRO, nao foi possivel atribuir o valor 🥸");
         }
