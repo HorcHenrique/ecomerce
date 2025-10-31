@@ -38,7 +38,7 @@ public class BDestoque {
         }
     }
 
-    public static void puxarInfoEstoque(estoque principal) {
+    public static void puxarInfoEstoque(List<produtos> principal) {
         try (BufferedReader a = new BufferedReader(new FileReader("estoque.txt"))) {
             String linha;
             while ((linha = a.readLine()) != null) {
@@ -60,13 +60,13 @@ public class BDestoque {
                     produtoFisico x = new produtoFisico(id, nome, descricao,
                             precoBase, precoAtual, criacao, status, dimensao, peso,
                             estoque);
-                    principal.AddEstoque(x);
+                    principal.add(x);
                 } else {
                     URL urlDownload = partes.length > 8 ? new URL(partes[8]) : null;
                     int tamanho = partes.length > 9 ? Integer.parseInt(partes[9]) : 0;
                     System.out.println("Produto digital lido: id=" + id + ", nome=" + nome + ", url=" + urlDownload);
                     produtoDigital x = new produtoDigital(id, nome, descricao, precoBase, precoAtual, criacao, status, urlDownload, tamanho);
-                    principal.AddEstoque(x);
+                    principal.add(x);
                 }
             }
         } catch (Exception e) {}

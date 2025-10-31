@@ -11,3 +11,5 @@ public class App {
     //problema na chamada do mreu carrinho
     //produto n esta sendo enco0ntrado 
 }  
+
+//n salva info de pessoas ao rodar programa

@@ -6,7 +6,6 @@ public class EntradaEcriacaoDeConta {
 
     public cliente menuLogin(Scanner in, GerenciadoDeCliente a) {
         int opcao = 0;
-        a.puxarClientesPorTXT(); // pega os usurarios cadastradsos do txt
         while (opcao != 3) {
             clearTerminal.clear();
             System.out.println("Antes de comecar suas compras faca login ou crie uma conta nova");

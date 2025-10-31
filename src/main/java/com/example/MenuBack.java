@@ -1,5 +1,6 @@
 package com.example;
 
+import java.security.Principal;
 import java.util.Scanner;
 
 public class MenuBack {
@@ -10,7 +11,7 @@ public class MenuBack {
     servicoDeVendas principalV = new servicoDeVendas();
 
     public MenuBack() {
-        principalE.inportEstoque(); // inporta o estoque da classe de filewriter
+    
     }
 
     public void interfLogar() {
@@ -18,8 +19,7 @@ public class MenuBack {
     }
 
     cliente user = principalEC.menuLogin(in, principalGC);
-    public void menu() {
-
+    public void menu(){
         clearTerminal.clear();
         System.out.println("Bem vindo a loja");
         System.out.println("entrar como:");
@@ -85,9 +85,6 @@ public class MenuBack {
                 switch (opcao) {
                     case 1 -> {
                         clearTerminal.clear();
-                        BDestoque.puxarInfoEstoque(principalE);
-                        produtoFisico a = new produtoFisico("teste", null, opcao, opcao, escolha, opcao);
-                        principalE.AddEstoque(a); //so para fazer o teste   
                         principalV.ComecoDeVenda(principalE, in, principalGC);
                     }
                     case 2 -> {
