@@ -33,7 +33,7 @@ public class MenuBack {
 
         if (escolha == 0 && principalGC.verificacaoDeEntrada(user)) {
             int opcao = 0;
-            while (opcao != 5) {
+            while (opcao != 6) {
                 clearTerminal.clear();
                 System.out.println("1: Adcionar Produtos");
                 System.out.println("2: Remover Produtos");
@@ -43,38 +43,38 @@ public class MenuBack {
                 System.out.println("6: Menu"); // Entrando como ADM
                 opcao = in.nextInt();
                 switch (opcao) {
-                    case 1:
-                        principalE.AddEstoque(principalE.AddEstoquePorEtapas(in));
-                        break;
-                    case 2:
+                    case 1 -> principalE.AddEstoque(principalE.AddEstoquePorEtapas(in));
+                    case 2 -> {
                         System.out.println("Digite o id do produto 📝");
                         principalE.removerProduto(in.nextInt());
-                        break;
-                    case 3:
-                        System.out.println("Digite o id do produto 📝"); 
-                        while (true) {
-                            try {
-                                int id = in.nextInt();
-                                principalE.alterarPreco(id, in);
-                            } catch (Exception a) {
-                                System.out.println("Digite um numero! 🥸");
-                            }
+                    }
+                    case 3 -> {
+                        System.out.println("Digite o id do produto 📝");
+                        try {
+                            int id = in.nextInt();
+                            principalE.alterarPreco(id, in);
+                        } catch (Exception a) {
+                            System.out.println("Digite um numero! 🥸");
+                            in.next(); // Limpa o buffer do scanner
                         }
-                    case 4:
-                        principalE.getEstoque().forEach(p -> System.out.println(p.toString()));
-                        break;
-                    case 5:
+                    }
+                    case 4 -> {
+                        System.out.println("teste");
+                        principalE.mostraProdutos();
+                    }
+                    case 5 -> {
                         System.out.println("Digite o cpf do cliente");
                         long TAXA_DE_SEGURANCA_NRO_LONG = 100000000000L;
                         long cpf = in.nextLong() + TAXA_DE_SEGURANCA_NRO_LONG;
                         principalGC.transformarEmAdmPorCpf(cpf);
-                    case 6:
+                    }
+                    case 6 -> {
                         principalE.salvarInfoEmArquivo(principalE.getEstoque());
                         menu();
-                        break;
-                    default:
+                    }
+                    default -> {
                         System.out.println("Erro, digite um dos numeros mostrados");
-                        break;
+                    }
                 }
             }
         }
@@ -146,7 +146,7 @@ public class MenuBack {
         if (escolha == 2) {
             clearTerminal.clear();
             user = principalEC.menuLogin(in, principalGC);
-          principalE.salvarInfoEmArquivo(principalE.getEstoque()); // terminar o programa salvando
+            principalE.salvarInfoEmArquivo(principalE.getEstoque()); // terminar o programa salvando
             // estoque e cliente
 
         }

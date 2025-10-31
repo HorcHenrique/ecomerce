@@ -7,23 +7,20 @@ import java.util.stream.Collectors;
 import java.util.InputMismatchException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.LocalDate;
-
 import javax.net.ssl.HttpsURLConnection;
 
 public class estoque {
-    private final ArrayList<produtos> Estoque = new ArrayList<>(); // CRIANDO VETOR ESTOQUE
+    public ArrayList<produtos> Estoque; // CRIANDO VETOR ESTOQUE
 
     public estoque() {
-        puxarInfoEstoque(Estoque);
-    }
-
-    public void exportEstoque() {
-        salvarInfoEmArquivo(Estoque);
+        Estoque = new ArrayList<>();
+        puxarInfoEstoque();
     }
 
     public ArrayList<produtos> getEstoque() {
@@ -288,40 +285,83 @@ public class estoque {
         }
     }
 
-    public static void puxarInfoEstoque(List<produtos> principal) {
+    private void puxarInfoEstoque() {
+        File arquivo = new File("estoque.txt");
+        System.out.println("Iniciando carregamento do estoque. Arquivo existe? " + arquivo.exists());
+        if (!arquivo.exists()) {
+            System.out.println("Arquivo estoque.txt não encontrado. Iniciando com estoque vazio.");
+            return;
+        }
+
         try (BufferedReader a = new BufferedReader(new FileReader("estoque.txt"))) {
             String linha;
+            int count = 0;
             while ((linha = a.readLine()) != null) {
+                count++;
+                System.out.println("Lendo linha " + count + ": " + linha);
                 String[] partes = linha.split(",");
+                System.out.println("Número de partes: " + partes.length);
                 if (partes.length < 7) {
+                    System.out.println("Linha ignorada (menos de 7 partes): " + linha);
                     continue;
                 }
-                int id = Integer.parseInt(partes[0]);
-                String nome = partes[1];
-                String descricao = partes[2];
-                double precoBase = Double.parseDouble(partes[3]);
-                double precoAtual = Double.parseDouble(partes[4]);
-                LocalDate criacao = LocalDate.parse(partes[5]);
-                boolean status = Boolean.parseBoolean(partes[6]);
-                if (partes.length > 7 && "fisico".equals(partes[7])) {
-                    int dimensao = partes.length > 8 ? Integer.parseInt(partes[8]) : 0;
-                    int peso = partes.length > 9 ? Integer.parseInt(partes[9]) : 0;
-                    int estoque = partes.length > 10 ? Integer.parseInt(partes[10]) : 0;
-                    produtoFisico x = new produtoFisico(id, nome, descricao,
-                            precoBase, precoAtual, criacao, status, dimensao, peso,
-                            estoque);
-                    principal.add(x);
-                } else {
-                    URL urlDownload = partes.length > 8 ? new URL(partes[8]) : null;
-                    int tamanho = partes.length > 9 ? Integer.parseInt(partes[9]) : 0;
-                    System.out.println("Produto digital lido: id=" + id + ", nome=" + nome + ", url=" + urlDownload);
-                    produtoDigital x = new produtoDigital(id, nome, descricao, precoBase, precoAtual, criacao, status,
-                            urlDownload, tamanho);
-                    principal.add(x);
+                try {
+                    int id = Integer.parseInt(partes[0]);
+                    String nome = partes[1];
+                    String descricao = partes[2];
+                    double precoBase = Double.parseDouble(partes[3]);
+                    double precoAtual = Double.parseDouble(partes[4]);
+                    LocalDate criacao = LocalDate.parse(partes[5]);
+                    boolean status = Boolean.parseBoolean(partes[6]);
+                    System.out.println("Dados básicos lidos: ID=" + id + ", Nome=" + nome + ", Preço Base=" + precoBase
+                            + ", Preço Atual=" + precoAtual + ", Criação=" + criacao + ", Status=" + status);
+
+                    if (partes.length > 7 && "fisico".equals(partes[7])) {
+
+                        int dimensao = partes.length > 8 ? (int) Double.parseDouble(partes[8]) : 0;
+                        int peso = partes.length > 9 ? (int) Double.parseDouble(partes[9]) : 0;
+                        int estoque = partes.length > 10 ? (int) Double.parseDouble(partes[10]) : 0;
+
+                        System.out.println("Criando produto físico com dimensao=" + dimensao + ", peso=" + peso
+                                + ", estoque=" + estoque);
+                        produtoFisico x = new produtoFisico(id, nome, descricao,
+                                precoBase, precoAtual, criacao, status, dimensao, peso,
+                                estoque);
+                        Estoque.add(x);
+                        System.out.println("Produto físico adicionado. Tamanho do estoque: " + Estoque.size());
+                    } else if (partes.length > 7 && "digital".equals(partes[7])) {
+                        URL urlDownload = partes.length > 8 ? new URL(partes[8]) : null;
+                        int tamanho = partes.length > 9 ? Integer.parseInt(partes[9]) : 0;
+                        System.out.println("Criando produto digital com url=" + urlDownload + ", tamanho=" + tamanho);
+                        produtoDigital x = new produtoDigital(id, nome, descricao, precoBase, precoAtual, criacao,
+                                status,
+                                urlDownload, tamanho);
+                        Estoque.add(x);
+                        System.out.println("Produto digital adicionado. Tamanho do estoque: " + Estoque.size());
+                    } else {
+                        System.out.println("Tipo de produto não reconhecido. Parte[7] = "
+                                + (partes.length > 7 ? partes[7] : "Não existe"));
+                    }
+                } catch (Exception e) {
+                    System.out.println("Erro ao processar linha: " + linha);
+                    e.printStackTrace();
                 }
             }
+            System.out.println("Total de linhas lidas: " + count);
+            System.out.println("Total de produtos no estoque: " + Estoque.size());
         } catch (Exception e) {
+            System.out.println("Erro ao ler o arquivo estoque.txt");
+            e.printStackTrace();
         }
     }
 
+    public void mostraProdutos() {
+        for (produtos p : Estoque) {
+            System.out.println("--------------------------------------------------------------------" + "\n" +
+                    "nome:         ID:                       Preco base:    " + "\n" +
+                    p.getNome() + ",                  " + p.getID() + ",                  " + p.getPrecoBase() + "\n" +
+                    "------------------------------------------------------------------------------");
+        }
+
+    }
 }
