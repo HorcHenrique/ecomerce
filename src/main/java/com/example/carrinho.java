@@ -60,8 +60,13 @@ public class carrinho {
     }
 
     public double valorCarrinho() {
+        if(lista != null){
         return lista.entrySet().stream()
                 .mapToDouble(e -> e.getKey().getPrecoAtual() * e.getValue())
                 .sum();
+        }
+        else{
+            return 0;
+        }
     }
 }

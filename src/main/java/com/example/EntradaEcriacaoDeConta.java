@@ -158,6 +158,7 @@ public class EntradaEcriacaoDeConta {
         try {
             a.Clientes.put(x, "cliente");
             System.out.println("Conta criada com sucesso!");
+            a.salvarClientesEmTXT();
         } catch (Exception e) {
 
             System.out.println("Conta criada, mas nao foi possivel registrar no gerenciador de clientes.");

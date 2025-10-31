@@ -142,8 +142,9 @@ public class MenuBack {
         if (escolha == 2) {
             clearTerminal.clear();
             user = principalEC.menuLogin(in, principalGC);
-            BDestoque.salvarInfoEmArquivo(principalE.getEstoque());
-            principalGC.salvarClientesEmTXT();
+
+            BDestoque.salvarInfoEmArquivo(principalE.getEstoque()); //terminar o programa salvando
+                        //estoque e cliente
 
         }
     }
