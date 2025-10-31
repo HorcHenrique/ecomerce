@@ -18,7 +18,6 @@ public class MenuBack {
     }
 
     cliente user = principalEC.menuLogin(in, principalGC);
-
     public void menu() {
 
         clearTerminal.clear();
@@ -87,6 +86,8 @@ public class MenuBack {
                     case 1 -> {
                         clearTerminal.clear();
                         BDestoque.puxarInfoEstoque(principalE);
+                        produtoFisico a = new produtoFisico("teste", null, opcao, opcao, escolha, opcao);
+                        principalE.AddEstoque(a); //so para fazer o teste   
                         principalV.ComecoDeVenda(principalE, in, principalGC);
                     }
                     case 2 -> {
@@ -102,7 +103,7 @@ public class MenuBack {
                         switch (op) {
                             case 1:
                                 clearTerminal.clear();
-                                user.Pessoal.EXPORT();
+                                user.Pessoal.MenuMeuCarrinho();
                                 break;
                             case 2:
                                 clearTerminal.clear();

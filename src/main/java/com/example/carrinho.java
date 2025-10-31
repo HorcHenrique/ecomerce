@@ -45,13 +45,17 @@ public class carrinho {
     }
 
     public void MenuMeuCarrinho() {
-
+        if(lista != null){
         System.out.println("🛒 Seu carrinho:");
         lista.forEach((produto, quantidade) -> {
             System.out.println(produto.toString());
             System.out.println("📦 Quantidade: " + quantidade);
             System.out.println("💵 Preco: " + quantidade * produto.getPrecoAtual());
         });
+    }
+    else{
+        System.out.println("Voce nao tem produto nenhum no seu caarrinho 😅");
+    }
 
     }
 
