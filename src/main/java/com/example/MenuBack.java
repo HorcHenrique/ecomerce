@@ -50,17 +50,17 @@ public class MenuBack {
                         principalE.removerProduto(in.nextInt());
                         break;
                     case 3:
-                        System.out.println("Digite o id do produto 📝"); // problema
+                        System.out.println("Digite o id do produto 📝"); 
                         while (true) {
                             try {
                                 int id = in.nextInt();
-                                principalE.alterarPreco(opcao, in);
+                                principalE.alterarPreco(id, in);
                             } catch (Exception a) {
                                 System.out.println("Digite um numero! 🥸");
                             }
                         }
                     case 4:
-                        principalE.getEstoque().forEach(p -> System.out.println(p)); // problema
+                        principalE.getEstoque().forEach(p -> System.out.println(p.toString()));
                         break;
                     case 5:
                         System.out.println("Digite o cpf do cliente");

@@ -20,7 +20,9 @@ public class estoque {
     public void exportEstoque() {
         BDestoque.salvarInfoEmArquivo(Estoque);
     }
-    
+    public ArrayList<produtos> getEstoque() {
+        return Estoque; 
+    }
 
     public produtos AddEstoquePorEtapas(Scanner in) {
         double formato;
@@ -201,9 +203,6 @@ public class estoque {
         }
     }
 
-    public ArrayList<produtos> getEstoque() {
-        return Estoque; // RETORNA ESTOQUE
-    }
 
     public void Recomendados() {
     }
