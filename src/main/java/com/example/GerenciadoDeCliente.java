@@ -43,7 +43,7 @@ public class GerenciadoDeCliente {
                 Clientes.put(a, "ADM");
                 System.out.println("✅ " + a.getNome() + " promovido a ADMIN!");
                 encontrado = true;
-                salvarClientesEmTXT(); // ✅ Salva após a alteração
+                salvarClientesEmTXT();
                 break;
             }
         }
@@ -66,7 +66,7 @@ public class GerenciadoDeCliente {
         return false;
     }
 
-    public void salvarClientesEmTXT() {
+    public final void salvarClientesEmTXT() {
         try (BufferedWriter armazenamentoClientesnoTXT = new BufferedWriter(new FileWriter("clientes.txt"))) {
             for (Map.Entry<cliente, String> entry : Clientes.entrySet()) {
                 cliente a = entry.getKey();
@@ -82,7 +82,7 @@ public class GerenciadoDeCliente {
         }
     }
 
-    public void puxarClientesPorTXT() {
+    private void puxarClientesPorTXT() {
         try (BufferedReader leitor = new BufferedReader(new FileReader("clientes.txt"))) {
             String linha;
             int clientesCarregados = 0;

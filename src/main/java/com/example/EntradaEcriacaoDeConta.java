@@ -63,6 +63,7 @@ public class EntradaEcriacaoDeConta {
                 return resposta;
             } else {
                 System.out.println("ERRO, nao foi encontrada um usuario com essas informacoes ❌");
+                in.nextLine();
             }
         }
     }

@@ -60,12 +60,16 @@ public class MenuBack {
                     case 4 -> {
                         System.out.println("teste");
                         principalE.mostraProdutos();
+                        in.nextLine();
+                        in.nextLine();
                     }
                     case 5 -> {
                         System.out.println("Digite o cpf do cliente");
                         long TAXA_DE_SEGURANCA_NRO_LONG = 100000000000L;
                         long cpf = in.nextLong() + TAXA_DE_SEGURANCA_NRO_LONG;
                         principalGC.transformarEmAdmPorCpf(cpf);
+                        in.nextLine();
+                        in.nextLine();
                     }
                     case 6 -> {
                         estoque.salvarInfoEmArquivo(principalE.getEstoque());
@@ -106,6 +110,8 @@ public class MenuBack {
                                 case 1:
                                     clearTerminal.clear();
                                     user.Pessoal.MenuMeuCarrinho();
+                                    in.nextLine();
+                                    in.nextLine();
                                     break;
                                 case 2:
                                     clearTerminal.clear();

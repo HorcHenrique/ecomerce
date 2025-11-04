@@ -16,10 +16,12 @@ public class Checkout {
             produtos p = a.getKey();
             int qty = a.getValue();
             double itemTotal = p.getPrecoAtual() * qty;
-            System.out.println("nome: "+ p + " qntde: "+ qty + " valor: "+ itemTotal);
+            System.out.println("nome: "+ p + " qntde: "+ qty + " valor: "+ itemTotal+"💰");
             total += itemTotal;
+            System.out.println("--------------------------------------");
         }
         System.out.println("Valor Total: " + total);
+        in.nextLine();
         in.nextLine();
     }
     }

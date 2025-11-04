@@ -1,4 +1,4 @@
 H h,1,100000000001,@,1,Hcph2007,ADM
 pedro p,sao leo,100012345678,pedrinhoppxX@hothot.com,21042007,P3dr0pep,ADM
-eduardo Boeira,casa da mae do henrique,187365677015,eduardo@email.com,22032006,boeira1,cliente
+eduardo Boeira,casa da mae do henrique,187365677015,eduardo@email.com,22032006,boeira1,ADM
 Henrique Carlesso Pereira Horch,Rua verissimo rosa 757, ap 704,10493519030,hhorchenrique@gmail.com,13032007,Hcph2007,ADM

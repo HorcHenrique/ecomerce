@@ -1,5 +1,7 @@
 package com.example;
 
+import java.io.IOException;
+
 public class clearTerminal {
     public static void clear() {
         try {
@@ -12,7 +14,7 @@ public class clearTerminal {
                 System.out.print("\033[H\033[2J");
                 System.out.flush();
             }
-        } catch (final Exception e) {
+        } catch (final IOException | InterruptedException e) {
             // Se der erro, imprime várias linhas para simular a limpeza
             for (int i = 0; i < 50; i++) {
                 System.out.println();

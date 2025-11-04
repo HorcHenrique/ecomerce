@@ -284,13 +284,11 @@ public class estoque {
                         + virgula + a.getPrecoAtual() + virgula + a.getCriacao() + virgula +
                         a.getStatus());
                 // ate aq tudo tem 7 partes
-                if (a instanceof produtoFisico) {
-                    produtoFisico pf = (produtoFisico) a;
+                if (a instanceof produtoFisico pf) {
                     BDestoque.append(virgula + "fisico" + virgula + pf.getDimensao() + virgula
                             + pf.getPeso() + virgula + pf.getEstoque() + "\n");
                     // aq 10 mais identificacao de produto fisico
-                } else if (a instanceof produtoDigital) {
-                    produtoDigital pd = (produtoDigital) a;
+                } else if (a instanceof produtoDigital pd) {
                     BDestoque.append(virgula + "digital" + virgula + pd.getUrlDownload()
                             + virgula + pd.getTamanho() + "\n");
                     // aq 9 mais identificacao de produto digital
@@ -330,13 +328,10 @@ public class estoque {
                     boolean status = Boolean.parseBoolean(partes[6]);
                     System.out.println("Dados básicos lidos: ID=" + id + ", Nome=" + nome + ", Preço Base=" + precoBase
                             + ", Preço Atual=" + precoAtual + ", Criação=" + criacao + ", Status=" + status);
-
                     if (partes.length > 7 && "fisico".equals(partes[7])) {
-
                         int dimensao = partes.length > 8 ? (int) Double.parseDouble(partes[8]) : 0;
                         int peso = partes.length > 9 ? (int) Double.parseDouble(partes[9]) : 0;
                         int estoque = partes.length > 10 ? (int) Double.parseDouble(partes[10]) : 0;
-
                         System.out.println("Criando produto físico com dimensao=" + dimensao + ", peso=" + peso
                                 + ", estoque=" + estoque);
                         produtoFisico x = new produtoFisico(id, nome, descricao,
@@ -357,26 +352,26 @@ public class estoque {
                         System.out.println("Tipo de produto não reconhecido. Parte[7] = "
                                 + (partes.length > 7 ? partes[7] : "Não existe"));
                     }
-                } catch (Exception e) {
+                } catch (NumberFormatException | MalformedURLException e) {
                     System.out.println("Erro ao processar linha: " + linha);
-                    e.printStackTrace();
                 }
             }
             System.out.println("Total de linhas lidas: " + count);
             System.out.println("Total de produtos no estoque: " + Estoque.size());
         } catch (Exception e) {
             System.out.println("Erro ao ler o arquivo estoque.txt");
-            e.printStackTrace();
         }
     }
 
     public void mostraProdutos() {
         for (produtos p : Estoque) {
-            System.out.println("--------------------------------------------------------------------" + "\n" +
-                    "nome:         ID:                       Preco base:    " + "\n" +
-                    p.getNome() + ",                  " + p.getID() + ",                  " + p.getPrecoBase() + "\n" +
-                    "------------------------------------------------------------------------------");
+            String info = """
+                    --------------------------------------------------------------------
+                    nome:         ID:                       Preco base:
+                    %s,                  %d,                  %.2f
+                    ------------------------------------------------------------------------------""".
+                    formatted(p.getNome(), p.getID(), p.getPrecoBase());
+            System.out.println(info);
         }
-
     }
 }
