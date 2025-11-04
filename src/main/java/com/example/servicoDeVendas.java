@@ -9,6 +9,7 @@ public class servicoDeVendas {
         boolean resposta = false;
         while (!resposta) {
             System.out.println("Digite o nome do produto q quer comprar, ou digite sair para voltar ao menu");
+            in.nextLine(); //resolver bug de quebra de linha 
             String produto = in.nextLine();
             if (produto.equalsIgnoreCase("sair")) {
                 break;
