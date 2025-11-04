@@ -15,7 +15,7 @@ public class servicoDeVendas {
                 break;
             }
             java.util.Optional<?> match = Estoque.getEstoque().stream()
-                    .filter(p -> p.toString().equalsIgnoreCase(produto))
+                    .filter(p -> p.getNome().equalsIgnoreCase(produto))
                     .findFirst();
             if (match.isPresent()) {
                 resposta = true;
