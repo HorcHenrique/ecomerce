@@ -1,6 +1,5 @@
 package com.example;
 
-
 import java.util.Scanner;
 
 public class MenuBack {
@@ -69,7 +68,7 @@ public class MenuBack {
                         principalGC.transformarEmAdmPorCpf(cpf);
                     }
                     case 6 -> {
-                        principalE.salvarInfoEmArquivo(principalE.getEstoque());
+                        estoque.salvarInfoEmArquivo(principalE.getEstoque());
                         menu();
                     }
                     default -> {
@@ -95,61 +94,61 @@ public class MenuBack {
                         principalV.ComecoDeVenda(principalE, in, principalGC);
                     }
                     case 2 -> {
-                        int op = 0;
-                        while (op != 4) {
+                        int op2 = 0;
+                        while (op2 != 4) {
                             clearTerminal.clear();
                             System.out.println("1: mostrar todos os produtos");
                             System.out.println("2: Remover produto");
                             System.out.println("3: Checkout");
                             System.out.println("4: voltar");
-                            op = in.nextInt();
-                        }
-                        switch (op) {
-                            case 1:
-                                clearTerminal.clear();
-                                user.Pessoal.MenuMeuCarrinho();
-                                break;
-                            case 2:
-                                clearTerminal.clear();
-                                System.out.println("Digite o nome do produto q vc quer remover 😟");
-                                String nome = "";
-                                while (true) {
-                                    try {
-                                        nome = in.nextLine();
-                                        break;
-                                    } catch (Exception e) {
-                                        System.out.println("digite letras 😂");
+                            op2 = in.nextInt();
+                            switch (op2) {
+                                case 1:
+                                    clearTerminal.clear();
+                                    user.Pessoal.MenuMeuCarrinho();
+                                    break;
+                                case 2:
+                                    
+                                    clearTerminal.clear();
+                                    System.out.println("Digite o nome do produto q vc quer remover 😟");
+                                    String nome = "";
+                                    while (true) {
+                                        try {
+                                            nome = in.nextLine();
+                                            break;
+                                        } catch (Exception e) {
+                                            System.out.println("digite letras 😂");
+                                        }
                                     }
-                                }
-                                user.Pessoal.remover(nome);
-                                break;
-                            case 3:
-                                clearTerminal.clear();
-                                Checkout principalCH = new Checkout();
-                                principalCH.MenuCheckout(user, in, user.Pessoal);
-                            case 4:
-                                clearTerminal.clear();
-                                menu();
-                            default:
-                                throw new AssertionError();
+                                    user.Pessoal.remover(nome);
+                                    break;
+                                case 3:
+                                    clearTerminal.clear();
+                                    Checkout principalCH = new Checkout();
+                                    principalCH.MenuCheckout(user, in, user.Pessoal);
+                                case 4:
+                                    clearTerminal.clear();
+                                    menu();
+                                default:
+                                    throw new AssertionError();
+                            }
                         }
                     }
+
                     case 3 -> {
                         menu();
                     }
                     default -> throw new AssertionError();
                 }
             }
-
         }
 
         if (escolha == 2) {
             clearTerminal.clear();
             user = principalEC.menuLogin(in, principalGC);
-            principalE.salvarInfoEmArquivo(principalE.getEstoque()); // terminar o programa salvando
+            estoque.salvarInfoEmArquivo(principalE.getEstoque()); // terminar // salvando
             // estoque e cliente
 
         }
     }
-
 }

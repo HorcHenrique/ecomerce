@@ -22,6 +22,9 @@ public class servicoDeVendas {
                 System.out.println("Produto encontrado: " + match.get());
                 //adicionar ao carrinho do cliente 
                 System.out.println("Adicionando ao carrinho");
+                System.out.println("Aperte enter para continuar");
+                in.nextLine();
+                clearTerminal.clear();
             } else {
                 System.out.println("Produto não encontrado");
             }
