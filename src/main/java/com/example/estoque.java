@@ -15,6 +15,21 @@ import java.net.URL;
 import java.time.LocalDate;
 import javax.net.ssl.HttpsURLConnection;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class estoque {
     public ArrayList<produtos> Estoque; // CRIANDO VETOR ESTOQUE
 
