@@ -96,5 +96,5 @@
 519023227,Alicate,Alicate universal 8 polegadas,40.0,40.0,2025-10-31,true,fisico,12.0,400.0,70.0
 519023228,Martelo,Martelo unha 16 onças cabo fibra,30.0,30.0,2025-10-31,true,fisico,20.0,600.0,80.0
 519023229,Chave de Fenda,Chave de fenda magnética 6x100,15.0,15.0,2025-10-31,true,fisico,10.0,100.0,100.0
-519023230,Chave Inglesa,Chave inglesa ajustável 10,25.0,25.0,2025-10-31,true,fisico,15.0,300.0,90.0
+519023230,Chave Inglesa,Chave inglesa ajustável 10,30.0,25.0,2025-10-31,true,fisico,15.0,300.0,90.0
 519023231,Escada,Escada alumínio 4 degraus,200.0,200.0,2025-10-31,true,fisico,80.0,5000.0,12.0

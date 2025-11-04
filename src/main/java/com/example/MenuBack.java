@@ -118,6 +118,7 @@ public class MenuBack {
                                     clearTerminal.clear();
                                     Checkout principalCH = new Checkout();
                                     principalCH.MenuCheckout(user, in, user.Pessoal);
+                                    break;
                                 case 4:
                                     clearTerminal.clear();
                                     menu();
