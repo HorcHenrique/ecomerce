@@ -12,29 +12,22 @@ public class carrinho {
     public Map<produtos, Integer> EXPORT() {
         return lista;
     }
+    public void AddCarrinho(produtos produto, estoque Principal) {
+        boolean exists = Principal.getEstoque().stream()
+                .anyMatch(p -> p.getID() == produto.getID());
 
-    public void AddCarrinho(String nome, estoque Principal) {
-        Optional<produtos> resposta = Principal.getEstoque().stream()
-                .filter(obj -> ((produtos) obj).getNome().equalsIgnoreCase(nome))
-                .map(obj -> (produtos) obj)
-                .findFirst();
-        if (resposta.isPresent()) {
-            if (lista.containsKey(resposta.get())) {
-                lista.put(resposta.get(), lista.get(resposta.get()) + 1);
-            } else {
-                lista.put(resposta.get(), 1);
-            }
-
+        if (exists) {
+            lista.put(produto, lista.getOrDefault(produto, 0) + 1);
             System.out.println("✅ Produto adicionado no carrinho com sucesso");
         } else {
             System.out.println("❌ Ops!, esse produto nao esta na nossa loja 🥲");
         }
     }
+    
 
     public Map.Entry<produtos, Integer> remover(String nome) {
-
         Optional<Map.Entry<produtos, Integer>> remocao = lista.entrySet()
-                .stream().filter(n -> n.getKey().getNome().contains(nome))
+                .stream().filter(n -> n.getKey().getNome().equalsIgnoreCase(nome))
                 .findFirst();
         if (remocao.isPresent()) {
             Map.Entry<produtos, Integer> entry = remocao.get();
@@ -47,6 +40,7 @@ public class carrinho {
     public void MenuMeuCarrinho() {
         if(lista != null){
         System.out.println("🛒 Seu carrinho:");
+        
         lista.forEach((produto, quantidade) -> {
             System.out.println(produto.toString());
             System.out.println("📦 Quantidade: " + quantidade);
@@ -54,7 +48,7 @@ public class carrinho {
         });
     }
     else{
-        System.out.println("Voce nao tem produto nenhum no seu caarrinho 😅");
+        System.out.println("Voce nao tem produto nenhum no seu carrinho 😅");
     }
 
     }

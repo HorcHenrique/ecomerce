@@ -91,7 +91,7 @@ public class MenuBack {
                 switch (opcao) {
                     case 1 -> {
                         clearTerminal.clear();
-                        principalV.ComecoDeVenda(principalE, in, principalGC);
+                        principalV.ComecoDeVenda(principalE, in, principalGC, user.GetCarrinho());
                     }
                     case 2 -> {
                         int op2 = 0;
@@ -108,18 +108,10 @@ public class MenuBack {
                                     user.Pessoal.MenuMeuCarrinho();
                                     break;
                                 case 2:
-                                    
                                     clearTerminal.clear();
                                     System.out.println("Digite o nome do produto q vc quer remover 😟");
-                                    String nome = "";
-                                    while (true) {
-                                        try {
-                                            nome = in.nextLine();
-                                            break;
-                                        } catch (Exception e) {
-                                            System.out.println("digite letras 😂");
-                                        }
-                                    }
+                                    in.nextLine();
+                                    String nome = in.nextLine();
                                     user.Pessoal.remover(nome);
                                     break;
                                 case 3:
